@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>공유 그림 만들기 (작업용)</title>
+<!-- 공유 미리보기 그림(1200×630) 틀. 작업용 쪽이라 메뉴에서 잇지 않는다.
+     og-make.html?p=index 처럼 열고 1200×630으로 찍는다. 만든 그림은 assets/og/ (2026-12-21) -->
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff}
+.og{position:relative;width:1200px;height:630px;box-sizing:border-box;padding:56px 64px;display:grid;grid-template-columns:1fr 430px;gap:40px;align-items:center;font-family:'Pretendard',sans-serif;color:#222638}
+.og .logo{position:absolute;left:64px;top:48px;height:44px}
+.og .url{position:absolute;left:64px;bottom:44px;font-family:'GmarketSans',sans-serif;font-weight:500;font-size:24px;color:#5A6070}
+.og .txt{padding-top:30px}
+.og .k{font-family:'Chilpan',sans-serif;font-weight:700;font-size:40px;margin-bottom:12px}
+.og h1{font-family:'GmarketSans',sans-serif;font-weight:700;font-size:60px;line-height:1.22;color:#2C3474;margin:0 0 22px;letter-spacing:-1px;word-break:keep-all}
+.og h1.big{font-size:112px;letter-spacing:-2px;line-height:1.05}
+.og h1 .q{color:#D45A24}
+.og .s{font-size:27px;line-height:1.5;color:#5A6070;margin:0;font-weight:500;word-break:keep-all}
+.og .art{height:518px;border-radius:40px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.og .art img.mohae{height:440px}
+/* 답하기: 카드 세 장 */
+.fan{position:relative;width:390px;height:420px;transform:scale(.9)}
+.fan img{position:absolute;top:40px;height:330px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 8px 24px rgba(44,52,116,.15)}
+.fan img:nth-child(1){left:0;transform:rotate(-9deg)}
+.fan img:nth-child(2){left:95px;top:20px;z-index:2}
+.fan img:nth-child(3){left:190px;transform:rotate(9deg)}
+/* 물어보기: 간자 */
+.ask-art{flex-direction:column;gap:14px}
+.ask-art .sum{font-family:'GmarketSans',sans-serif;font-weight:700;color:#2C3474;font-size:30px}
+.ask-art .sum b{color:#D45A24;font-size:46px}
+/* 참여하기: 사진 */
+.photo img{width:100%;height:100%;object-fit:cover}
+/* 소개: 로고 */
+.logo-art img{width:340px}
+.logo-art .eq{position:absolute;bottom:56px;left:0;right:0;text-align:center;font-family:'Chilpan',sans-serif;font-weight:700;font-size:38px;color:#2C3474;line-height:1.35}.logo-art .eq small{display:block;font-family:'Pretendard',sans-serif;font-weight:500;font-size:20px;color:#5A6070;margin-top:10px}.logo-art img{margin-top:-90px}
+</style>
+</head>
+<body>
+<div class="og" id="og"></div>
+<script>
+const P={
+ index:{bg:'#EAF3FB',ac:'#3A68A8',k:'새벽 3시, 아직도 스크롤 중?',t:'지금머해<span class="q">?</span>',big:1,s:'지금 하는 거, 하나만 골라 봐요.<br>모해가 한마디 해 줄게요.',art:'<img class="mohae" src="assets/step1.png" alt="">',abg:'#fff'},
+ about:{bg:'#fff',ac:'#3A68A8',k:'소개 · 다짐 6가지',t:'생각이 꼬리를 물 때,<br>나에게 툭 던지는 질문',s:'금산사가 운영하고,<br>송월주 스님의 정신을 이어요.',art:'<img src="assets/logo.png" alt=""><div class="eq">지금을 아는 것,<br>이것만이 진실이다.<small>송월주 스님</small></div>',acls:'logo-art',abg:'#EAF3FB'},
+ answer:{bg:'#E9F3EB',ac:'#3A68A8',k:'답하기 · 지금머해?',t:'카드 한 장으로<br>답해 봐요',s:'30가지 상황 가운데 하나를 고르면<br>감정 카드와 모해의 한마디가 와요.',art:'<div class="fan"><img src="assets/step1.png" alt=""><img src="assets/step2.png" alt=""><img src="assets/step3.png" alt=""></div>',abg:'#fff'},
+ try:{bg:'#FCECE4',ac:'#D45A24',k:'해 보기 · 3분 명상',t:'머릿속이 시끄러울 땐,<br>딱 세 걸음',s:'지금머해? → 내비둬 → 다잘될거야<br>명상 타이머로 3분만 앉아 봐요.',art:'<img class="mohae" src="assets/step3.png" alt="">',abg:'#fff'},
+ ask:{bg:'#FBF3E6',ac:'#3A68A8',k:'물어보기',t:'속으로 묻고,<br>간자를 던져요',s:'189가지 답 가운데 하나와<br>오늘 지킬 십선 카드 한 장.',art:'<img src="assets/ganja-og.jpg" alt="" style="width:400px"><div class="sum">세 번 던져 합하면 <b>?</b></div>',acls:'ask-art',abg:'#fff'},
+ tour:{bg:'#F4F4DC',ac:'#667D52',k:'가 보기 · 순례 코스',t:'그 누구도 아닌<br>\'나\'와 가까워지는 길',s:'장날 사람 구경, 절 마당에서 숨 고르기.<br>전북 오일장과 절을 잇는 10개 코스.',art:'<img class="mohae" src="assets/step2.png" alt="">',abg:'#fff'},
+ join:{bg:'#EAF3FB',ac:'#3A68A8',k:'참여하기',t:'일상에서 이어 가는<br>지금머해?',s:'누르기 · 보내기 · 가 보기<br>한 번 누를 때마다, 지금 여기로 돌아와요.',art:'<img src="assets/keycap.jpg" alt="">',acls:'photo',abg:'#fff'}
+};
+const k=new URLSearchParams(location.search).get('p')||'index',d=P[k];
+const og=document.getElementById('og');og.style.background=d.bg;
+og.innerHTML='<img class="logo" src="assets/logo.png" alt=""><div class="txt"><div class="k" style="color:'+d.ac+'">'+d.k+'</div><h1'+(d.big?' class="big"':'')+'>'+d.t+'</h1><p class="s">'+d.s+'</p></div><div class="art '+(d.acls||'')+'" style="background:'+d.abg+'">'+d.art+'</div><div class="url">mohae.me</div>';
+document.fonts.ready.then(()=>{document.body.dataset.ready='1';});
+</script>
+</body>
+</html>
