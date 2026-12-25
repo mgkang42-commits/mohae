@@ -672,3 +672,88 @@ nav.top-nav ul{font-weight:700;color:#4A5064}
 .tv-go .btn{padding-left:18px;padding-right:18px}
 @media (max-width:860px){.tv-box{grid-template-columns:1fr;gap:20px}.tv{border-radius:20px}.tv-play span{left:12px;bottom:12px;width:56px;height:56px;padding:0 0 0 4px;justify-content:center;gap:0;font-size:0}.tv-play span::before{border-left-width:18px;border-top-width:11px;border-bottom-width:11px}}
 @media (prefers-reduced-motion:reduce){.tv-play img{transition:none}}
+
+/* 메뉴 이름 바꾸기 (2026-12-25): 메뉴는 붙여 쓰고, 상세 페이지 글은 띄어 쓴다 */
+nav.top-nav ul a,.flow4 b{white-space:nowrap}
+.mnav li a{justify-content:space-between;gap:12px}
+.mnav li small{font:500 14px Pretendard,sans-serif;color:var(--gray);text-align:right}
+@media (min-width:861px) and (max-width:1100px){nav.top-nav ul{gap:20px}}
+/* 좁은 휴대폰(폭 375 아래)에서 카드 그림 때문에 옆으로 넘치던 것 */
+.deck>*,.tcard,.tface{min-width:0}
+@media (max-width:400px){.fan3{margin-left:calc(50% - 150px);margin-right:calc(50% - 150px)}}
+/* ---- 나와의 여행: 코스 하나씩 보기, 점과 선 코스 (2026-12-25) ---- */
+#main .tdetail{scroll-margin-top:96px}
+/* 코스: 점과 선. 주황 점은 장터, 남색 테는 지금 보는 곳 */
+#main .tdetail>*{min-width:0}
+.tgal-main,.tdetail>.tphoto{scroll-margin-top:88px}
+.tway{list-style:none;display:flex;margin:30px 0 20px;padding:0}
+.tway li{position:relative;flex:1 1 0;min-width:0}
+.tway button{appearance:none;border:0;background:none;padding:0 2px;width:100%;min-height:62px;font:inherit;font-size:14px;line-height:1.35;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.tway button span{word-break:keep-all}
+.tway button i{flex:none;width:18px;height:18px;border-radius:50%;border:5px solid var(--s2);background:#fff}
+.tway button.mk i{border-color:var(--orange);background:var(--orange)}
+.tway button.mk span{font-weight:700}
+.tway button:hover span{color:var(--link)}
+.tway button[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--navy)}
+.tway button[aria-pressed=true] span{color:var(--navy);font-weight:700}
+.tway button:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-radius:10px}
+.tway li:not(:last-child)::after{content:"";position:absolute;top:8px;left:calc(50% + 15px);width:calc(100% - 30px);height:3px;border-radius:2px;background:#CBD5BC}
+.tway em{position:absolute;top:-14px;left:50%;width:100%;text-align:center;font-style:normal;font-size:13px;line-height:1.2;color:var(--gray)}
+.tgal-main.none{background:var(--s2bg)}.tgal-main.none img{visibility:hidden}
+.tdetail>.tphoto{aspect-ratio:3/2;min-height:0}
+@media (max-width:860px){.tgal-row{display:none}.tgal-say{min-height:0;margin-top:10px}#main .tdetail{gap:20px}}
+@media (max-width:1000px){
+ .tway{flex-direction:column;margin:14px 0 18px}
+ .tway li{padding-bottom:26px}.tway li:last-child{padding-bottom:0}
+ .tway button{flex-direction:row;min-height:30px;gap:14px;font-size:16px;text-align:left;padding:0 0 0 6px}
+ .tway li:not(:last-child)::after{top:30px;bottom:-1px;left:13.5px;width:3px;height:auto}
+ .tway em{top:auto;bottom:4px;left:38px;width:auto;text-align:left}
+}
+#main .tdetail[hidden]{display:none}
+.tcard-s[aria-current=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.tcard-s .tgo{margin-top:auto}
+@media (max-width:860px){
+ #tourList{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #tourList .tcard-s>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ #tourList .tcard-s{padding:16px 14px;border-radius:20px}
+ #tourList .tcard-s:only-child{grid-column:1/-1}
+}
+/* ---- 오늘의 감정: 글 덜어냄 (2026-12-25) ---- */
+/* 감정 카드 모아 보기: 이름만 */
+#cardWall ul{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+#cardWall button{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 8px;text-align:center}
+#cardWall button b{margin:0}
+/* 결과가 길어져도 왼쪽 모해 상자가 아래로 밀리지 않게 */
+@media (min-width:861px){[data-page=answer] .deck{grid-template-rows:auto 1fr;row-gap:8px}}
+@media (max-width:480px){#cardWall ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#cardWall button{padding:10px 4px;min-height:52px}}
+/* ---- 세걸음 명상: 글 덜어냄 (2026-12-25) ---- */
+/* 첫 화면 한 줄은 조금 크게 */
+.pg-try .prose p{font-size:20px;line-height:1.6;word-break:keep-all}
+@media (max-width:860px){.pg-try .prose p{font-size:18px}}
+/* ---- 마음 굴리기: 글 덜어냄, 염불 음성 (2026-12-25) ---- */
+/* 안내 글은 접어 두고, 누르면 펼쳐짐 */
+details.ask-caution{padding:0}
+.ask-caution summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-radius:20px}
+.ask-caution summary::-webkit-details-marker{display:none}
+.ask-caution summary h2{margin:0}
+.ask-caution summary::after{content:"";flex:none;width:10px;height:10px;margin:-5px 4px 0 0;border-right:3px solid var(--navy);border-bottom:3px solid var(--navy);transform:rotate(45deg)}
+.ask-caution[open] summary::after{transform:rotate(-135deg);margin-top:5px}
+.ask-caution summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+#cautList{padding:4px 22px 8px}
+/* 아주 좁은 휴대폰에서 카드가 넘치지 않게 */
+.ask-card-wrap{max-width:100%}
+.phero.pg-ask h1{font-size:clamp(30px,4.2vw,50px);word-break:keep-all}
+@media (max-width:600px){.phero.pg-ask h1{font-size:min(7.8vw,34px)}}
+.ask-name{white-space:nowrap;font-size:clamp(24px,7vw,30px)}
+#callBtn:disabled{opacity:.6;cursor:default}
+/* ---- 소개: 글 덜어냄 (2026-12-25) ---- */
+/* 소개: 글을 덜어낸 만큼 칸 사이도 줄임 */
+#who{padding-bottom:64px}
+#vows{padding-bottom:20px}
+#vows-me,#vows-sapiens{font-size:clamp(24px,2.6vw,32px);margin-bottom:20px}
+
+/* 메인: 글 덜어내기 (2026-12-25) */
+/* 결과가 길어져도 왼쪽 모해 상자가 아래로 밀리지 않게 */
+@media (min-width:861px){#pick .deck{grid-template-rows:auto 1fr;row-gap:8px}}
+#askMain h2{word-break:keep-all}
+@media (max-width:600px){#askMain .ask-teaser h2{font-size:min(6.8vw,34px)}}

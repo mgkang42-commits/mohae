@@ -27,13 +27,13 @@
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <nav class="top-nav" aria-label="주 메뉴"><div class="wrap">
   <a class="logo" href="index.html"><img src="assets/logo.png" alt="지금머해? 처음으로"></a>
-  <ul><li><a href="about.html">소개</a></li><li><a href="answer.html">답하기</a></li><li><a href="try.html">해 보기</a></li><li><a href="ask.html">물어보기</a></li><li><a href="tour.html">가 보기</a></li><li><a href="join.html">참여하기</a></li></ul>
-  <a class="btn btn-primary nav-cta" href="try.html?m=3#meditate">3분 명상</a>
+  <ul><li><a href="about.html">소개</a></li><li><a href="answer.html">오늘의감정</a></li><li><a href="try.html">세걸음명상</a></li><li><a href="ask.html">마음굴리기</a></li><li><a href="tour.html">나와의여행</a></li><li><a href="join.html">참여하기</a></li></ul>
+  <a class="btn btn-primary nav-cta" href="try.html?m=3#meditate">숨 쉬며 바라보기</a>
   <button class="menu-btn" id="menuOpen" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">메뉴</button>
 </div></nav>
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="메뉴">
   <div class="bar"><a href="index.html"><img src="assets/logo.png" alt="지금머해? 처음으로"></a><button class="menu-btn" id="menuClose" type="button">닫기</button></div>
-  <ul><li><a href="about.html">소개</a></li><li><a href="answer.html">답하기</a></li><li><a href="try.html">해 보기</a></li><li><a href="ask.html">물어보기</a></li><li><a href="tour.html">가 보기</a></li><li><a href="join.html">참여하기</a></li></ul>
+  <ul><li><a href="about.html"><span>소개</span><small>지금머해?가 뭔지</small></a></li><li><a href="answer.html"><span>오늘의감정</span><small>지금 마음에 답하기</small></a></li><li><a href="try.html"><span>세걸음명상</span><small>숨 쉬며 바라보기</small></a></li><li><a href="ask.html"><span>마음굴리기</span><small>궁금한 것 물어보기</small></a></li><li><a href="tour.html"><span>나와의여행</span><small>장터와 절로 가보기</small></a></li><li><a href="join.html"><span>참여하기</span><small>일상에서 이어 가기</small></a></li></ul>
   <p class="one">생각 많을 땐, 일단 '지금머해?'</p>
 </div>
 
@@ -56,7 +56,7 @@
 <section class="today-word" id="todayWord" hidden aria-labelledby="twK"><div class="wrap"><div class="tw">
   <div class="tw-k hand" id="twK">오늘의 한마디</div>
   <p class="tw-w" id="twW"></p>
-  <p class="tw-e">모해가 '<span id="twE"></span>' 카드에서 꺼낸 말 · 날마다 바뀌어요</p>
+  <p class="tw-e">모해가 '<span id="twE"></span>' 카드에서 꺼낸 말</p>
   <div class="tw-row">
     <button class="btn btn-ghost" id="twPick" type="button">이 카드 펼쳐 보기</button>
     <details class="tw-home"><summary>휴대폰 홈 화면에 두기</summary>
@@ -67,14 +67,14 @@
 </div></div></section>
 
 <nav class="flow4" aria-label="지금머해? 네 갈래"><div class="wrap">
-  <a href="#pick"><b>답하기</b><span>지금 내 마음</span></a>
-  <a href="#steps"><b>해 보기</b><span>세 걸음</span></a>
-  <a href="#askMain"><b>물어보기</b><span>오늘 지킬 것</span></a>
-  <a href="#tourMain"><b>가 보기</b><span>나에게 가는 길</span></a>
+  <a href="#pick"><b>오늘의 감정</b><span>지금 마음에 답하기</span></a>
+  <a href="#steps"><b>세걸음 명상</b><span>숨 쉬며 바라보기</span></a>
+  <a href="#askMain"><b>마음 굴리기</b><span>궁금한 것 물어보기</span></a>
+  <a href="#tourMain"><b>나와의 여행</b><span>장터와 절로 가보기</span></a>
 </div></nav>
 
 <section class="block" id="pick"><div class="wrap">
-  <div class="kicker hand">답하기 · 지금 내 마음</div>
+  <div class="kicker hand">오늘의 감정 · 지금 마음에 답하기</div>
   <h2 id="pickLabel">지금머해?<br>카드 한 장으로 답해 봐요</h2>
   <div class="deck">
     <div class="ctrl">
@@ -83,40 +83,37 @@
         <button class="tab" role="tab" id="tabWrite" aria-selected="false" aria-controls="panelWrite" tabindex="-1" type="button">직접 쓰기</button>
       </div>
       <div class="panel" role="tabpanel" id="panelPick" aria-labelledby="tabPick">
-        <p class="hint" id="comboLabel">30가지 상황 중에서 지금 나와 닮은 걸 골라요.</p>
+        <p class="hint" id="comboLabel">지금 나와 닮은 상황을 골라요.</p>
         <button class="combo" id="combo" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sits" aria-labelledby="comboLabel combo"><span class="emo" id="comboEmo" hidden></span><span id="comboText">상황 고르기</span></button>
         <ul class="sits" id="sits" role="listbox" aria-labelledby="comboLabel" hidden></ul>
       </div>
       <div class="panel" role="tabpanel" id="panelWrite" aria-labelledby="tabWrite" hidden>
-        <label class="hint" for="feel">지금 내 마음을 한 줄로 적어 봐요. 낱말을 보고 카드를 골라 줄게요.</label>
+        <label class="hint" for="feel">지금 마음을 한 줄로 적어요.</label>
         <textarea class="feel" id="feel" rows="3" maxlength="200" placeholder="예) 답장이 안 와서 카톡만 계속 보고 있어"></textarea>
         <div class="btns"><button class="btn btn-primary" id="feelGo" type="button">카드 뽑기</button></div>
       </div>
-      <p class="small">고른 상황도, 쓴 글도 이 화면에서만 써요. 어디에도 보내거나 저장하지 않아요.</p>
+      <p class="small">고른 상황도, 쓴 글도 보내거나 저장하지 않아요.</p>
     </div>
     <div class="stage" id="stage">
-      <div class="tcard"><div class="tface back" id="tface"><div class="fan3" aria-hidden="true"><img src="assets/step1.png" alt=""><img src="assets/step2.png" alt=""><img src="assets/step3.png" alt=""><span class="mark">?</span></div><p>상황을 고르거나 마음을 적으면<br>세 장 가운데 한 장이 와요</p></div></div>
+      <div class="tcard"><div class="tface back" id="tface"><div class="fan3" aria-hidden="true"><img src="assets/step1.png" alt=""><img src="assets/step2.png" alt=""><img src="assets/step3.png" alt=""><span class="mark">?</span></div><p>어떤 카드가 나올까요?</p></div></div>
       <div class="reading" id="reading" aria-live="polite">
         <p class="sit-line" id="rSit"></p>
         <p class="state" id="rState"></p>
         <p class="word" id="rWordLine"><b>모해의 한마디:</b> <span id="rWord"></span></p>
         <div class="row">
           <a class="btn btn-primary" id="rGo" href="try.html"></a>
-          <a class="btn btn-ghost" id="rMed" href="try.html?m=3#meditate">3분 명상 해 보기 →</a>
           <button class="btn btn-ghost" id="rAlt" type="button" hidden>골라 보기로 가기</button>
           <button class="btn btn-ghost" id="rShare" type="button">감정 카드 받기</button>
           <button class="btn btn-text" id="rReset" type="button">다시 하기</button>
         </div>
-        <p class="tour-line" id="rAsk" hidden><span class="tl-k">더 묻고 싶은 게 있다면, 물어보기</span><span>속으로 묻고 간자를 던지면, 오늘 지킬 십선 카드 한 장을 받아요. </span><a href="ask.html">물어보기 →</a></p>
         <p class="tour-line" id="rTour" hidden></p>
       </div>
     </div>
     <aside class="mohae-note" aria-labelledby="mnT">
       <img src="assets/sipseon/s04.jpg" alt="손바닥을 내밀며 말풍선을 건네는 모해">
       <div>
-        <p class="mn-k hand">모해를 소개해요</p>
         <h3 id="mnT">질문 잘하는 엉뚱한 아이, 모해</h3>
-        <p>세 걸음 그림에 나오는 하얀 캐릭터예요. 내가 생각에 푹 빠져 있으면 옆에서 "지금머해?" 하고 먼저 툭 물어요. 카드를 고르면 그 마음에 맞는 한마디를 건네요.</p>
+        <p>생각에 푹 빠져 있으면 "지금머해?" 하고 툭 물어요.</p>
       </div>
     </aside>
   </div>
@@ -124,41 +121,41 @@
 </div></section>
 
 <section class="block anchor" id="steps"><div class="wrap">
-  <div class="kicker hand">해 보기 · 세 걸음</div>
+  <div class="kicker hand">세걸음 명상 · 숨 쉬며 바라보기</div>
   <h2>머릿속이 시끄러울 땐,<br>딱 세 걸음</h2>
   <div class="strip">
-    <div class="card k1"><img src="assets/step1.png" alt="생각에 잠긴 모해"><div><span class="tag">한 걸음</span><h3>지금머해?</h3><p>내 감정을 알아차리고 바라봐</p></div></div>
-    <div class="card k2"><img src="assets/step2.png" alt="먼 길을 바라보는 모해"><div><span class="tag">두 걸음</span><h3>내비둬</h3><p>쫓지 말고 내버려둬</p></div></div>
-    <div class="card k3"><img src="assets/step3.png" alt="두 팔을 올린 모해"><div><span class="tag">세 걸음</span><h3>다잘될거야</h3><p>지금 이대로도 충분해</p></div></div>
+    <div class="card k1"><img src="assets/step1.png" alt="생각에 잠긴 모해: 내 감정을 알아차리고 바라봐"><div><span class="tag">한 걸음</span><h3>지금머해?</h3></div></div>
+    <div class="card k2"><img src="assets/step2.png" alt="먼 길을 바라보는 모해: 쫓아가지 말고 내버려둬"><div><span class="tag">두 걸음</span><h3>내비둬</h3></div></div>
+    <div class="card k3"><img src="assets/step3.png" alt="두 팔을 올린 모해: 지금 이대로도 충분해"><div><span class="tag">세 걸음</span><h3>다잘될거야</h3></div></div>
   </div>
   <p class="swipe-hint" aria-hidden="true">옆으로 넘겨 보세요 →</p>
-  <div class="center"><a class="btn btn-primary" href="try.html">세 걸음 해 보기 →</a></div>
+  <div class="center"><a class="btn btn-primary" href="try.html">세걸음 명상 해 보기 →</a></div>
 </div></section>
 
 <section class="block tight anchor" id="askMain"><div class="wrap">
   <div class="ask-teaser">
     <div class="ask-teaser-art" aria-hidden="true"><img src="assets/ganja-hero.jpg" alt="" loading="lazy" width="760" height="570"></div>
     <div>
-      <div class="kicker hand">물어보기 · 오늘 지킬 것</div>
-      <h2>궁금한 게 있나요?<br>속으로 묻고, 간자를 던져요</h2>
-      <p class="lead">766년 진표율사가 금산사에 미륵부처님을 모시고 펼친 점찰법을 빌려요. 189가지 답 가운데 하나와, 오늘 하루 지킬 십선 카드 한 장을 받아요. 물음은 어디에도 남지 않아요.</p>
-      <div class="btns"><a class="btn btn-primary" href="ask.html">물어보기 →</a></div>
+      <div class="kicker hand">마음 굴리기 · 궁금한 것 물어보기</div>
+      <h2>궁금한 것을 떠올려요.<br>마음블록을 세 번 굴려요.</h2>
+      <p class="lead">마음블록은 진표율사가 금산사 점찰법회에서 쓰던 간자에서 왔어요.</p>
+      <div class="btns"><a class="btn btn-primary" href="ask.html">마음 굴리기 →</a></div>
     </div>
   </div>
 </div></section>
 
 <section class="block tight anchor" id="tourMain"><div class="wrap">
-  <div class="kicker hand">가 보기 · 지금머해? 순례 코스</div>
-  <h2>그 누구도 아닌 '나'와<br>가까워지는 길</h2>
-  <p class="lead" style="margin-top:8px">장날 사람 구경하고, 절 마당에서 숨 고르고, 산 것 하나 나눠 먹기. 전북의 오일장과 절을 잇는 순례 코스예요.</p>
+  <div class="kicker hand">나와의 여행 · 장터와 절로 가보기</div>
+  <h2>그 누구도 아닌 '나'와<br>가까워지는 여행</h2>
+  <p class="lead" style="margin-top:8px">전북의 장터와 절을 잇는 하루 여행이에요.</p>
   <div class="tgrid" id="mainTour"></div>
-  <div class="center"><a class="btn btn-primary" href="tour.html">순례 코스 모두 보기 →</a></div>
+  <div class="center"><a class="btn btn-primary" href="tour.html">나와의 여행 코스 모두 보기 →</a></div>
 </div></section>
 
 <section class="dark"><div class="wrap">
   <div>
     <h2>지금머해?는</h2>
-    <p>생각이 많아질 때 나에게 '지금머해?'라고 묻고, 지금을 알아차려 내 삶을 바꿔 나가자는 캠페인이에요.</p>
+    <p>생각이 많아질 때, 나에게 '지금머해?' 하고 한 번 물어보자는 캠페인이에요.</p>
     <a class="btn btn-ghost" href="about.html">지금머해?가 뭔지 더 보기 →</a>
   </div>
   <figure class="quote">
@@ -173,7 +170,7 @@
     <div class="vb-text">
       <div class="kicker hand">두 갈래 · 다짐 6가지</div>
       <h2>같은 질문, 받는 쪽은 둘</h2>
-      <p><b>나에게</b> <span lang="en">What are you doing right now?</span><br><b>사피엔스에게</b> <span lang="en">What are we doing right now?</span></p>
+      <p>나에게, 그리고 사피엔스에게</p>
     </div>
     <div class="vb-side">
       <p class="vb-k">"음… 그냥?" 대신 내놓는 다짐</p>

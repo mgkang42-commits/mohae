@@ -43,15 +43,15 @@ html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff}
 const P={
  index:{bg:'#EAF3FB',ac:'#3A68A8',k:'새벽 3시, 아직도 스크롤 중?',t:'지금머해<span class="q">?</span>',big:1,s:'지금 하는 거, 하나만 골라 봐요.<br>모해가 한마디 해 줄게요.',art:'<img class="mohae" src="assets/step1.png" alt="">',abg:'#fff'},
  about:{bg:'#fff',ac:'#3A68A8',k:'소개 · 다짐 6가지',t:'생각이 꼬리를 물 때,<br>나에게 툭 던지는 질문',s:'금산사가 운영하고,<br>송월주 스님의 정신을 이어요.',art:'<img src="assets/logo.png" alt=""><div class="eq">지금을 아는 것,<br>이것만이 진실이다.<small>송월주 스님</small></div>',acls:'logo-art',abg:'#EAF3FB'},
- answer:{bg:'#E9F3EB',ac:'#3A68A8',k:'답하기 · 지금머해?',t:'카드 한 장으로<br>답해 봐요',s:'30가지 상황 가운데 하나를 고르면<br>감정 카드와 모해의 한마디가 와요.',art:'<div class="fan"><img src="assets/step1.png" alt=""><img src="assets/step2.png" alt=""><img src="assets/step3.png" alt=""></div>',abg:'#fff'},
- try:{bg:'#FCECE4',ac:'#D45A24',k:'해 보기 · 3분 명상',t:'머릿속이 시끄러울 땐,<br>딱 세 걸음',s:'지금머해? → 내비둬 → 다잘될거야<br>명상 타이머로 3분만 앉아 봐요.',art:'<img class="mohae" src="assets/step3.png" alt="">',abg:'#fff'},
- ask:{bg:'#FBF3E6',ac:'#3A68A8',k:'물어보기',t:'속으로 묻고,<br>간자를 던져요',s:'189가지 답 가운데 하나와<br>오늘 지킬 십선 카드 한 장.',art:'<img src="assets/ganja-og.jpg" alt="" style="width:400px"><div class="sum">세 번 던져 합하면 <b>?</b></div>',acls:'ask-art',abg:'#fff'},
- tour:{bg:'#F4F4DC',ac:'#667D52',k:'가 보기 · 순례 코스',t:'그 누구도 아닌<br>\'나\'와 가까워지는 길',s:'장날 사람 구경, 절 마당에서 숨 고르기.<br>전북 오일장과 절을 잇는 10개 코스.',art:'<img class="mohae" src="assets/step2.png" alt="">',abg:'#fff'},
- join:{bg:'#EAF3FB',ac:'#3A68A8',k:'참여하기',t:'일상에서 이어 가는<br>지금머해?',s:'누르기 · 보내기 · 가 보기<br>한 번 누를 때마다, 지금 여기로 돌아와요.',art:'<img src="assets/keycap.jpg" alt="">',acls:'photo',abg:'#fff'}
+ answer:{bg:'#E9F3EB',ac:'#3A68A8',k:'오늘의 감정 · 지금머해?',t:'카드 한 장으로<br>답해 봐요',s:'30가지 상황 가운데 하나를 고르면<br>감정 카드와 모해의 한마디가 와요.',art:'<div class="fan"><img src="assets/step1.png" alt=""><img src="assets/step2.png" alt=""><img src="assets/step3.png" alt=""></div>',abg:'#fff'},
+ try:{bg:'#FCECE4',ac:'#D45A24',k:'세걸음 명상 · 지금머해?',t:'머릿속이 시끄러울 땐,<br>딱 세 걸음',s:'지금머해? → 내비둬 → 다잘될거야<br>숨 쉬며 바라봐요.',art:'<img class="mohae" src="assets/step3.png" alt="">',abg:'#fff'},
+ ask:{bg:'#FBF3E6',ac:'#3A68A8',k:'마음 굴리기 · 지금머해?',t:'궁금한 것을 떠올려요.<br>마음블록을 세 번 굴려요.',ts:54,s:'189가지 답 가운데 하나와<br>오늘 지킬 십선 카드 한 장.',art:'<img src="assets/ganja-og.jpg" alt="" style="width:400px"><div class="sum">세 번 굴려 합하면 <b>?</b></div>',acls:'ask-art',abg:'#fff'},
+ tour:{bg:'#F4F4DC',ac:'#667D52',k:'나와의 여행 · 지금머해?',t:'그 누구도 아닌<br>\'나\'와 가까워지는 여행',s:'장날 사람 구경, 절 마당에서 숨 고르기.<br>전북 장터와 절을 잇는 하루 여행.',art:'<img class="mohae" src="assets/step2.png" alt="">',abg:'#fff'},
+ join:{bg:'#EAF3FB',ac:'#3A68A8',k:'참여하기',t:'일상에서 이어 가는<br>지금머해?',s:'누르기 · 보내기 · 떠나기<br>한 번 누를 때마다, 지금 여기로 돌아와요.',art:'<img src="assets/keycap.jpg" alt="">',acls:'photo',abg:'#fff'}
 };
 const k=new URLSearchParams(location.search).get('p')||'index',d=P[k];
 const og=document.getElementById('og');og.style.background=d.bg;
-og.innerHTML='<img class="logo" src="assets/logo.png" alt=""><div class="txt"><div class="k" style="color:'+d.ac+'">'+d.k+'</div><h1'+(d.big?' class="big"':'')+'>'+d.t+'</h1><p class="s">'+d.s+'</p></div><div class="art '+(d.acls||'')+'" style="background:'+d.abg+'">'+d.art+'</div><div class="url">mohae.me</div>';
+og.innerHTML='<img class="logo" src="assets/logo.png" alt=""><div class="txt"><div class="k" style="color:'+d.ac+'">'+d.k+'</div><h1'+(d.big?' class="big"':'')+(d.ts?' style="font-size:'+d.ts+'px"':'')+'>'+d.t+'</h1><p class="s">'+d.s+'</p></div><div class="art '+(d.acls||'')+'" style="background:'+d.abg+'">'+d.art+'</div><div class="url">mohae.me</div>';
 document.fonts.ready.then(()=>{document.body.dataset.ready='1';});
 </script>
 </body>

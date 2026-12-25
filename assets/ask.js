@@ -1,4 +1,4 @@
-// 물어보기(점찰): 지장보살 세 번 → 속으로 묻기 → 간자 6개를 세 번 던져 합(던지는 그림과 숫자는 ganja.js) → 189개 답 + 오늘의 십선 카드
+// 물어보기(점찰): 나무 지장보살 마하살 음성 세 번(assets/sound/jijang.mp3) → 속으로 묻기 → 간자 6개를 세 번 던져 합(던지는 그림과 숫자는 ganja.js) → 189개 답 + 오늘의 십선 카드
 // 물음은 받지 않고, 고른 답도 어디에도 저장하지 않는다. 자료는 ask-data.js(엑셀에서 자동 생성).
 (function(){
   const D=window.ASK; if(!D)return;
@@ -6,7 +6,7 @@
   let calls=0,throwNo=0,sums=[];
 
   // 문구 채우기
-  $('firstLine').textContent=D.first;
+  $('firstLine').textContent='나무 지장보살 마하살 음성을 따라 함께 되뇌어요.';
   document.querySelectorAll('.fixedT').forEach(e=>e.textContent=D.fixed);
   const WG='마음에 걸리는 답이 나오면',wg=D.caut.find(g=>g.g===WG);
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -36,10 +36,26 @@
     $('worry').hidden=!(id==='s3'||id==='s4')||!wg;
     $(id).scrollIntoView({behavior:'smooth',block:'start'});
   }
+  const CHANT='나무 지장보살 마하살',AT=[0,4.4,8.6],END=12.9; // 세 번이 시작되는 때와 전체 길이(초)
+  const voice=new Audio('assets/sound/jijang.mp3');voice.preload='auto';
+  let mute=null; // 음성을 못 트는 기기는 같은 빠르기로 글자만 보여 준다
+  function chantAt(t){
+    calls=AT.filter(s=>t>=s).length;
+    document.querySelectorAll('.ask-dots i').forEach((d,i)=>d.classList.toggle('on',i<calls));
+    $('nameEcho').textContent=calls?CHANT:'';
+  }
+  const chantDone=()=>{clearInterval(mute);mute=null;chantAt(END);show('s2');};
+  function silent(){
+    if(mute)return;const t0=Date.now()-voice.currentTime*1000;
+    mute=setInterval(()=>{const t=(Date.now()-t0)/1000;t>=END?chantDone():chantAt(t);},100);
+  }
+  voice.ontimeupdate=()=>{if(!voice.paused)chantAt(voice.currentTime);};
+  voice.onended=chantDone;
+  voice.onpause=()=>{if(!voice.ended&&!$('s1').hidden){$('callBtn').disabled=false;$('callBtn').textContent='이어서 부르기';}}; // 전화 등으로 끊겼을 때
+  $('callBtn').textContent='함께 부르기';
   $('callBtn').onclick=()=>{
-    calls++;document.querySelectorAll('.ask-dots i').forEach((d,i)=>d.classList.toggle('on',i<calls));
-    $('nameEcho').textContent=Array(calls).fill('지장보살').join(' ');
-    if(calls>=3){$('callBtn').disabled=true;setTimeout(()=>show('s2'),900);}
+    $('callBtn').disabled=true;$('callBtn').textContent='함께 불러요';
+    const p=voice.play();if(p)p.catch(silent);
   };
   $('readyBtn').onclick=()=>{show('s3');GANJA.ready();};
   // 막대가 실제로 부딪힌 순간과 세기에 맞춰 소리를 낸다
@@ -50,7 +66,7 @@
     const r=await GANJA.throw(knocks);
     $('calc').innerHTML=r.vals.map(v=>'<span>'+v+'</span>').join('<i>+</i>')+'<i>=</i><span class="sum">'+r.sum+'</span>';
     sums.push(r.sum);$('t'+throwNo).textContent=r.sum;throwNo++;
-    if(throwNo<3){btn.textContent='간자 던지기 ('+(throwNo+1)+'/3)';btn.disabled=false;GANJA.ready();}
+    if(throwNo<3){btn.textContent='마음블록 굴리기 ('+(throwNo+1)+'/3)';btn.disabled=false;GANJA.ready();}
     else{const n=sums.reduce((a,b)=>a+b,0);$('tAll').textContent=n;btn.hidden=true;$('tAll').scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(()=>result(n),2200);}
   };
   // 십선 카드 → 순례 코스 한 줄 (짝은 십선카드_순례코스_짝.csv)
@@ -60,8 +76,8 @@
     const T=window.TOUR||[],t=c&&c.tour&&T.find(x=>x.id===c.tour);if(!t)return;
     const now=new Date(),open=d=>t.wdays&&t.wdays.length?t.wdays.includes(d.getDay()):(d.getDate()!==31&&t.days.includes(d.getDate()%10||10));
     let when='';for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(open(d)){when=i===0?'오늘':(d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+')';break;}}
-    const k=document.createElement('span');k.className='tl-k';k.textContent='이 카드 들고, 가 보기';
-    const s=document.createElement('span');s.textContent=(t.n.startsWith(t.r)?t.n:t.r+' '+t.n)+' · '+(c.tourWhy||t.why)+(when?'. 다음 장날은 '+when+(t.night?' 저녁':'')+'이에요. ':'. ');
+    const k=document.createElement('span');k.className='tl-k';k.textContent='이 카드 들고, 나와의 여행';
+    const s=document.createElement('span');s.textContent=(t.n.startsWith(t.r)?t.n:t.r+' '+t.n)+(when?'. 다음 장날은 '+when+(t.night?' 저녁':'')+'이에요. ':'. ');
     const a=document.createElement('a');a.href='tour.html#'+t.id;a.textContent='코스 보기 →';
     el.append(k,s,a);el.hidden=false;
   }
@@ -73,7 +89,7 @@
     $('card').classList.remove('flip');
     if(n===0){
       curCard=null;
-      $('num').innerHTML='0<small> 텅 빈 간자</small>';$('answer').textContent=D.zero;$('cardArea').hidden=true;$('cardDl').hidden=true;
+      $('num').innerHTML='0<small> 텅 빈 마음블록</small>';$('answer').textContent=D.zero;$('cardArea').hidden=true;$('cardDl').hidden=true;
     }else{
       const a=D.ans[n],c=D.cards[a.c];curCard=c;
       $('num').innerHTML=n+'<small>번</small>';$('answer').textContent=a.t;$('cardArea').hidden=false;$('cardDl').hidden=false;
@@ -94,10 +110,10 @@
   $('cardWrap').onclick=flip;
   $('cardWrap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
   $('againBtn').onclick=()=>{
-    calls=0;throwNo=0;sums=[];$('callBtn').disabled=false;$('nameEcho').textContent='';
+    calls=0;throwNo=0;sums=[];voice.currentTime=0;$('callBtn').disabled=false;$('callBtn').textContent='함께 부르기';$('nameEcho').textContent='';
     document.querySelectorAll('.ask-dots i').forEach(d=>d.classList.remove('on'));
     ['t0','t1','t2','tAll'].forEach(t=>$(t).textContent='·');$('calc').textContent='';
-    $('rollBtn').textContent='간자 던지기 (1/3)';$('rollBtn').disabled=false;$('rollBtn').hidden=false;GANJA.rest();show('s1');
+    $('rollBtn').textContent='마음블록 굴리기 (1/3)';$('rollBtn').disabled=false;$('rollBtn').hidden=false;GANJA.rest();show('s1');
   };
   // 검토용: ask.html?n=132 처럼 번호를 붙이면 그 답을 바로 보여 준다(화면에는 단추 없음)
   const q=new URLSearchParams(location.search).get('n');

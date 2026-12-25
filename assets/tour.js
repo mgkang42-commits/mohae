@@ -18,12 +18,9 @@ const md=d=>(d.getMonth()+1)+'월 '+d.getDate()+'일('+WD[d.getDay()]+')';
 const after=d0=>{for(let i=1;i<14;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i);const l=T.filter(c=>opensOn(c,d));if(l.length)return[d,l];}return[d0,[]];};
 
 function card(c,o={}){
- const route=c.route.map(x=>x===c.mk?'<b>'+esc(x)+'</b>':esc(x)).join(' → ');
- return `<a class="tcard-s" href="${page}#${c.id}">
+ return `<a class="tcard-s" data-c="${c.id}" href="${page}#${c.id}">
   <span class="tday${c.night?' night':''}">${esc(dayLbl(c))}</span>
   <span class="tname">${esc(c.n)}</span><span class="treg">${esc(c.r)}</span>
-  <span class="troute">${route}</span>
-  ${c.food?`<span class="tfood">먹거리 · ${esc(c.food)}</span>`:''}
   ${o.mood!==false&&c.moods.length?`<span class="tmood">이런 마음에 · ${esc(c.moods.join(' · '))}</span>`:''}
   <span class="tgo">코스 자세히 →</span></a>`;
 }
@@ -50,7 +47,6 @@ if(mt){
  mt.innerHTML=r.map(([c,i,d])=>`<a class="tcard-s course" href="tour.html#${c.id}">
   <span class="treg">${esc(c.r)} · ${esc(c.n)}</span>
   <span class="tname">${esc(c.why)}</span>
-  <span class="troute">${c.route.map(x=>x===c.mk?'<b>'+esc(x)+'</b>':esc(x)).join(' → ')}</span>
   ${c.moods.length?`<span class="tmood">이런 마음에 · ${esc(c.moods.join(' · '))}</span>`:''}
   <span class="tday${c.night?' night':''}">${d?(i===0?'오늘 장날':'다음 장날 '+md(d)):esc(dayLbl(c))}</span>
   <span class="tgo">코스 자세히 →</span></a>`).join('');
@@ -85,6 +81,8 @@ if(list){
 // 순례 쪽: 코스 자세히
 const det=$('tourDetail');
 if(det){
+ const BR={'신계리마애여래좌상':'신계리|마애여래|좌상','동상·대아저수지':'동상·|대아저수지','웅포곰개나루':'웅포|곰개나루','여원치마애불':'여원치|마애불','김제전통시장':'김제|전통시장','운일암반일암':'운일암|반일암','백련사(셔틀버스 이용)':'백련사|(셔틀버스|이용)','남고사(억경대)':'남고사|(억경대)','위봉사(태조암)':'위봉사|(태조암)','구봉산(조망)':'구봉산|(조망)','화심두부마을':'화심|두부마을','천황사 전나무숲':'천황사|전나무숲'};
+ const brk=x=>esc(BR[x]||x).replace(/\|/g,'<wbr>');
  const STEP=['한 걸음 · 지금머해?','두 걸음 · 내비둬','세 걸음 · 다잘될거야'];
  det.innerHTML=T.map((c,i)=>{
   const big=c.wdays&&c.wdays.length?c.wdays.map(w=>WD[w]).join(' · '):c.days.join(' · ');
@@ -100,7 +98,7 @@ if(det){
    <div>
     <div class="kicker hand">${esc(c.r)}</div>
     <h3>${esc(c.why||c.n)}</h3>
-    <div class="tline">${c.route.map(x=>`<span${x===c.mk?' class="mk"':''}>${esc(x)}</span>`).join('<i aria-hidden="true">→</i>')}</div>
+    <ol class="tway" aria-label="코스. 누르면 사진이 바뀌어요">${c.route.map((x,k)=>`<li><button type="button" data-stop="${esc(x)}" aria-pressed="${x===(ph.length?ph[p0].n:c.photo?c.mk:'')}"${x===c.mk?' class="mk"':''}><i aria-hidden="true"></i><span>${brk(x)}</span></button>${c.km&&c.km[k]?`<em>${c.km[k]}km</em>`:''}</li>`).join('')}</ol>
     ${steps?`<ol class="tsteps">${steps}</ol>`:''}
     <dl class="tmeta">
      <dt>장날</dt><dd>${esc(c.dayText||dayLbl(c))}</dd>
@@ -108,16 +106,8 @@ if(det){
      ${c.more.length?`<dt>더 가 볼 곳</dt><dd>${esc(c.more.join(', '))}</dd>`:''}
      ${c.moods.length?`<dt>이런 마음에</dt><dd>${esc(c.moods.join(' · '))}</dd>`:''}
     </dl>
-    <div class="btns"><a class="btn btn-primary" href="${map}" target="_blank" rel="noopener">지도에서 보기</a><button class="btn btn-ghost" type="button" data-dl="${c.id}">코스 카드 받기</button><span class="btn btn-off" aria-disabled="true">신청 준비 중</span></div>
+    <div class="btns"><a class="btn btn-primary" href="${map}" target="_blank" rel="noopener">지도에서 보기</a><button class="btn btn-ghost" type="button" data-dl="${c.id}">코스 카드 받기</button><a class="btn btn-text" href="#pickTour">다른 코스 고르기</a></div>
    </div></article>`;}).join('');
- // 사진 여러 장: 작은 사진을 누르면 큰 사진이 바뀜 (2026-12-25)
- det.addEventListener('click',e=>{
-  const b=e.target.closest('[data-ph]');if(!b)return;
-  const c=T.find(x=>x.id===b.closest('.tdetail').id),q=c.photos[+b.dataset.ph],m=b.closest('.tgal').querySelector('.tgal-main'),i=m.querySelector('img');
-  i.src='assets/tour/'+q.f;i.alt=q.n+' 풍경';m.querySelector('span').textContent=q.n;
-  const p=b.closest('.tgal').querySelector('.tgal-say');if(p)p.textContent=q.say||'';
-  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- });
  // 사진 띠가 있는 코스 카드 (2026-12-25, 시안\코스카드_사진띠_시안.html). 사진이 없는 코스는 site.js의 글 카드로 나옴
  // FY: 사진을 띠에 맞춰 자를 때 위아래 자리(0 맨 위 ~ 1 맨 아래)
  const FY={'iksan-hamra.jpg':.3,'iksan-seongdang.jpg':.5,'gunsan-balsan.jpg':.9,'gunsan-daeya.jpg':.5,'gunsan-impi.jpg':.3,'gunsan-iyeopsa.jpg':.15,'gunsan-ungpo.jpg':.3,'gimje.jpg':.1,'inwol.jpg':.35,'jinan.jpg':.5};
@@ -135,16 +125,16 @@ if(det){
   const bh=400,vis=img.width*bh/968,fy=q.f in FY?FY[q.f]:.6;x.drawImage(img,0,(img.height-vis)*fy,img.width,vis,56,56,968,bh);x.restore();
   x.textBaseline='alphabetic';x.textAlign='left';
   x.font='700 30px Pretendard';pill(86,374,x.measureText(q.n).width+52,56,'#fff');x.fillStyle=NAVY;x.fillText(q.n,112,413);
-  x.fillStyle='#667D52';x.font='500 30px GmarketSans';x.fillText('지금머해? 순례 코스 · '+c.r,110,520);
+  x.fillStyle='#667D52';x.font='500 30px GmarketSans';x.fillText('나와의 여행 · '+c.r,110,520);
   x.fillStyle=NAVY;x.font='700 66px GmarketSans';x.fillText(c.n,110,600);
   x.font='700 30px GmarketSans';const d='장날 '+(c.dayText||dayLbl(c)),dw=x.measureText(d).width+48;pill(970-dw,548,dw,60,NAVY);x.fillStyle='#fff';x.fillText(d,970-dw+24,589);
   let y=612;x.fillStyle=GRAY;x.font='400 31px Pretendard';wrapText(x,c.why,860).forEach(l=>{y+=42;x.fillText(l,110,y);});
   // 코스: 장터는 주황 둥근 바탕
   x.font='700 34px Pretendard';y+=70;let a=110;
-  c.route.forEach((r,i)=>{const mk=r===c.mk,p=mk?18:0,w=x.measureText(r).width+p*2,ar=i<c.route.length-1?x.measureText(' → ').width:0;
-   if(a>110&&a+w+(ar?ar-10:0)>974){a=110;y+=54;}
+  c.route.forEach((r,i)=>{const mk=r===c.mk,p=mk?18:0,w=x.measureText(r).width+p*2,ar=i<c.route.length-1?92:0;
+   if(a>110&&a+w+ar>982){a=110;y+=58;}
    if(mk)pill(a,y-36,w,50,'#D45A24');x.fillStyle=mk?'#fff':NAVY;x.fillText(r,a+p,y);a+=w;
-   if(ar){x.fillStyle=GRAY;x.fillText(' → ',a,y);a+=ar;}});
+   if(ar){const m=a+ar/2;x.save();x.textAlign='center';x.fillStyle=GRAY;x.font='500 23px Pretendard';if(c.km&&c.km[i])x.fillText(c.km[i]+'km',m,y-17);x.strokeStyle='#9DB089';x.lineWidth=3;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(a+14,y-5);x.lineTo(a+ar-14,y-5);x.moveTo(a+ar-22,y-12);x.lineTo(a+ar-14,y-5);x.lineTo(a+ar-22,y+2);x.stroke();x.restore();a+=ar;}});
   // 세 걸음 미션
   y+=34;const N=['한 걸음','두 걸음','세 걸음'],BG=['#E9F3EB','#F4F4DC','#FCECE4'],FG=[NAVY,'#667D52','#A2463A'];
   c.m.forEach((m,j)=>{if(!m)return;x.font='400 31px Pretendard';const L=bal(m,690),h=L.length*42+28;
@@ -160,16 +150,37 @@ if(det){
   const b=e.target.closest('[data-dl]');if(!b||!window.MOHAE)return;
   const c=T.find(x=>x.id===b.dataset.dl);if(!c)return;
   // 보고 있던 사진이 카드의 대표 사진
-  const on=b.closest('.tdetail').querySelector('[data-ph][aria-pressed=true]'),q=on?c.photos[+on.dataset.ph]:c.photo?{n:c.mk||c.n,f:c.photo}:null;
+  const on=b.closest('.tdetail').querySelector('[data-ph][aria-pressed=true]'),q=on?c.photos[+on.dataset.ph]:(c.photos||[]).length?c.photos.find(z=>z.first)||c.photos[0]:c.photo?{n:c.mk||c.n,f:c.photo}:null;
   const STEPN=['한 걸음','두 걸음','세 걸음'];
-  window.MOHAE.downloadCard({draw:q&&courseCard(c,q),file:'지금머해_순례코스_'+c.r+'_'+c.n.replace(/[()\s]/g,'')+'.png',bg:'#F4F4DC',accent:'#667D52',
-   kicker:'지금머해? 순례 코스 · '+c.r,title:c.n,sub:c.why,titleSize:72,
-   blocks:[{label:'코스',text:c.route.join(' → '),big:true}]
+  window.MOHAE.downloadCard({draw:q&&courseCard(c,q),file:'지금머해_나와의여행_'+c.r+'_'+c.n.replace(/[()\s]/g,'')+'.png',bg:'#F4F4DC',accent:'#667D52',
+   kicker:'나와의 여행 · '+c.r,title:c.n,sub:c.why,titleSize:72,
+   blocks:[{label:'코스',text:c.route.map((n,i)=>i<c.route.length-1?n+(c.km&&c.km[i]?' ─'+c.km[i]+'km→':' →'):n).join(' '),big:true}]
     .concat(c.m.map((m,j)=>m?{label:STEPN[j]+' 미션',text:m}:null).filter(Boolean))
     .concat([{label:'장날',text:c.dayText||dayLbl(c)}])});
  });
  // 자세히가 그려진 뒤 #주소 자리 맞춤
- const h=decodeURIComponent(location.hash.slice(1));if(h&&$(h))setTimeout(()=>$(h).scrollIntoView(),0);
+ // 코스의 점이나 작은 사진을 누르면 큰 사진이 바뀐다. 사진이 없는 곳은 이름판이 나온다
+ const show=(art,n)=>{const c=T.find(x=>x.id===art.id),ph=c.photos||[],j=ph.findIndex(q=>q.n===n),q=ph[j];
+  art.querySelectorAll('[data-stop]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stop===n));
+  if(ph.length){const m=art.querySelector('.tgal-main'),i=m.querySelector('img');m.classList.toggle('none',!q);if(q){i.src='assets/tour/'+q.f;i.alt=q.n+' 풍경';}m.querySelector('span').textContent=n;
+   const p=art.querySelector('.tgal-say');if(p)p.textContent=q?q.say||'':'사진 준비 중이에요.';
+   art.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ph===j));return;}
+  const m=art.querySelector('.tphoto');if(!m._o)m._o=[m.className,m.innerHTML];
+  if(n===c.mk){m.className=m._o[0];m.innerHTML=m._o[1];}
+  else{m.className='tphoto t'+(c.route.indexOf(n)%4+1);m.innerHTML='<span class="gm sub">'+esc(n)+'</span><span>사진 준비 중이에요.</span>';}};
+ det.addEventListener('click',e=>{const b=e.target.closest('[data-stop],[data-ph]');if(!b)return;const art=b.closest('.tdetail');
+  show(art,b.dataset.stop||T.find(x=>x.id===art.id).photos[+b.dataset.ph].n);
+  // 휴대폰: 큰 사진이 메뉴 뒤로 올라가 있으면 다시 보이게
+  const m=art.querySelector('.tgal-main,.tphoto');if(m.getBoundingClientRect().top<60)m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+ // 한 번에 한 코스만 보인다. 처음에는 가장 가까운 장날의 코스
+ const near=()=>{const n=new Date();for(let i=0;i<14;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),c=T.find(c=>opensOn(c,d));if(c)return c.id;}return T[0].id;};
+ let cur='';
+ const mark=()=>document.querySelectorAll('#tourList [data-c]').forEach(a=>a.dataset.c===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ const pick=(id,go)=>{cur=id;det.querySelectorAll('.tdetail').forEach(a=>a.hidden=a.id!==id);mark();if(go)$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
+ new MutationObserver(mark).observe($('tourList'),{childList:true});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!$(id))return;e.preventDefault();
+  if(T.some(c=>c.id===id))pick(id,true);else $(id).scrollIntoView({behavior:'smooth'});});
+ const h=decodeURIComponent(location.hash.slice(1)),hit=T.some(c=>c.id===h);pick(hit?h:near(),false);if(h&&$(h))setTimeout(()=>$(h).scrollIntoView(),0);
 }
 })();
 

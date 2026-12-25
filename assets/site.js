@@ -224,7 +224,7 @@ if(list){
   // 마음이 아주 힘든 글: 카드를 돌리지 않고 차분한 글만 보여 줌 (2026-12-19 사용자: 제안 문구만, 상담 전화 안내 없음)
   const HARD=['죽고싶','죽어버리','자살','사라지고싶','없어지고싶','살기싫','끝내고싶','자해','살고싶지않','죽는게나','죽었으면','뛰어내리','유서','세상떠나고싶','그만살'];
   const HARD_MSG='많이 힘들었겠어요. 이 마음은 혼자 견디지 않아도 돼요. 믿을 수 있는 사람에게 지금 이 마음을 꼭 이야기해 주세요.';
-  const BACK='<div class="fan3" aria-hidden="true"><img src="assets/step1.png" alt=""><img src="assets/step2.png" alt=""><img src="assets/step3.png" alt=""><span class="mark">?</span></div><p>상황을 고르거나 마음을 적으면<br>세 장 가운데 한 장이 와요</p>';
+  const BACK=$('tface').innerHTML; // 처음 카드 뒷면을 그대로 되돌림
 
   // 글 → 상황 번호. 띄어쓰기를 빼고, 낱말 바로 앞 '안' / 바로 뒤 '없'·'안'은 부정으로 보고 뺀다
   function match(text){
@@ -283,8 +283,8 @@ if(list){
     const open=d=>c.wdays&&c.wdays.length?c.wdays.includes(d.getDay()):(d.getDate()!==31&&c.days.includes(d.getDate()%10||10));
     let when='';for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
       if(open(d)){when=i===0?'오늘':(d.getMonth()+1)+'월 '+d.getDate()+'일('+W[d.getDay()]+')';break;}}
-    const k=document.createElement('span');k.className='tl-k';k.textContent='이런 마음일 땐, 가 보기';
-    const t=document.createElement('span');t.textContent=(c.n.startsWith(c.r)?c.n:c.r+' '+c.n)+(c.why?' · '+c.why:'')+(when?'. 다음 장날은 '+when+(c.night?' 저녁':'')+'이에요. ':'. ');
+    const k=document.createElement('span');k.className='tl-k';k.textContent='이런 마음일 땐';
+    const t=document.createElement('span');t.textContent=(c.n.startsWith(c.r)?c.n:c.r+' '+c.n)+(when?'. 다음 장날은 '+when+(c.night?' 저녁':'')+'이에요. ':'. ');
     const a=document.createElement('a');a.href='tour.html#'+c.id;a.textContent='코스 보기 →';
     el.append(k,t,a);el.hidden=false;
   }
@@ -305,6 +305,8 @@ if(list){
       if(!r.hard){$('rGo').textContent=C[r.c].tag+' 해 보기 →';$('rGo').href='try.html#step'+r.c;}
       tourLine(r.hard?null:r.e);askLine(r.hard?null:r.e);
       void reading.offsetWidth;reading.classList.add('show');
+      // 휴대폰: 결과가 나올 때 카드가 화면 밖이면 다시 맞춤
+      if(phone.matches&&Math.abs(stage.getBoundingClientRect().top-84)>200)stage.scrollIntoView({behavior:'auto',block:'start'});
     };
     if(r.hard){clearTimeout(timer);run++;tcard.hidden=true;fill();return;}
     spin(r.c,fill);
@@ -388,7 +390,7 @@ if(list){
       const ul=document.createElement('ul');
       S.forEach((p,i)=>{if(p.c!==n)return;
         const li=document.createElement('li'),b=document.createElement('button');b.type='button';
-        b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent=p.e;b.querySelector('span').textContent=p.t;
+        b.innerHTML='<b></b>';b.querySelector('b').textContent=p.e;
         b.setAttribute('aria-label',p.e+' 카드 뽑기: '+p.t);
         b.onclick=()=>{setTab(0);if(!phone.matches)$('pick').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'start'});pick(i);};
         li.appendChild(b);ul.appendChild(li);});
