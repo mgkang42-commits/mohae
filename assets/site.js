@@ -2,7 +2,7 @@
 // 고른 답·공유 내용은 어디에도 저장하지 않는다.
 (function(){
 const $=id=>document.getElementById(id);
-const SITE='https://mohae.me/';
+const SITE='https://test.mohae.me/';
 
 // 다른 쪽에서 #주소로 들어왔을 때: 그림·서체가 늦게 뜨며 밀린 자리를 다 읽힌 뒤 다시 맞춤
 window.addEventListener('load',()=>{const h=decodeURIComponent(location.hash.slice(1));const el=h&&document.getElementById(h);if(el)el.scrollIntoView();});
